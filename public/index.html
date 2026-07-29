@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iyangar's Bakery | Freshly Baked Happiness Every Day</title>
+  
+  <!-- SEO & Open Graph Meta Tags -->
+  <meta name="description" content="Savor the traditional recipes of Iyangar's Bakery. Explore our wide range of fresh breads, pure vegetarian cakes, melt-in-mouth pastries, and iconic specials like Honey Cake and Congress Bun.">
+  <meta name="keywords" content="Iyangar Bakery, Iyengar Bakery, Honey Cake, Congress Bun, Veg Puff, Cream Bun, Dil Pasand, Traditional Indian Bakery">
+  <meta property="og:title" content="Iyangar's Bakery | Freshly Baked Happiness Every Day">
+  <meta property="og:description" content="Indulge in authentic local bakery heritage. Baked fresh daily with love, premium ingredients, and 100% vegetarian options.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&auto=format&fit=crop">
+  <meta property="og:type" content="website">
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Bakery",
+      "name": "Iyangar's Bakery",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&auto=format&fit=crop",
+      "description": "Traditional Iyangar Bakery recipes made fresh every morning. Famous for Honey Cake, Dil Pasand, and Congress Buns.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "80 Feet Road, Koramangala",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "KA",
+        "postalCode": "560034",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91 98765 43210",
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 07:00-22:30"
+    }
+  </script>
+
+  <!-- Typography: Playfair Display (Headers) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bakery: {
+              brown: '#6F4E37',
+              cream: '#FFF8E7',
+              golden: '#D4A017',
+              dark: '#4E3629',
+              lightCream: '#FCFAF2',
+              charcoal: '#1A110D',
+              cocoa: '#2A1D16',
+              borderLight: '#F3EFE6',
+              borderDark: '#35271F'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-bakery-lightCream text-slate-800 dark:bg-bakery-charcoal dark:text-orange-50 font-sans transition-colors duration-300 overflow-x-hidden" id="bakery-body">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="fixed inset-0 bg-bakery-cream dark:bg-bakery-charcoal z-[9999] flex flex-col items-center justify-center transition-all duration-700">
+    <div class="relative flex flex-col items-center">
+      <!-- Animated Baking Spinner -->
+      <div class="relative w-32 h-32 flex items-center justify-center mb-6">
+        <div class="absolute inset-0 border-8 border-bakery-brown/20 dark:border-bakery-cream/10 rounded-full"></div>
+        <div class="absolute inset-0 border-8 border-t-bakery-golden border-r-bakery-brown rounded-full animate-spin"></div>
+        <div class="absolute w-16 h-16 bg-white dark:bg-bakery-cocoa rounded-full flex items-center justify-center shadow-lg">
+          <i data-lucide="cake" class="w-8 h-8 text-bakery-brown dark:text-bakery-golden animate-bounce"></i>
+        </div>
+      </div>
+      <h1 class="font-serif text-3xl font-bold text-bakery-brown dark:text-bakery-cream mb-2 tracking-wide">Iyangar's Bakery</h1>
+      <p class="text-sm text-bakery-dark/70 dark:text-bakery-cream/70 tracking-widest uppercase animate-pulse">Baking Happiness Live...</p>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="bg-bakery-brown text-bakery-cream text-xs text-center py-2 px-4 flex items-center justify-center gap-2 relative z-50 overflow-hidden font-medium">
+    <span class="animate-pulse flex items-center gap-1">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5 text-bakery-golden"></i>
+      Grand Heritage Celebration! Get 15% Off on Custom Party Cakes with code <strong class="text-white">BAKERY15</strong>
+    </span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="main-header" class="sticky top-0 w-full z-40 bg-white/90 dark:bg-bakery-charcoal/90 backdrop-blur-md border-b border-bakery-borderLight dark:border-bakery-borderDark transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0" id="header-logo">
+          <div class="w-11 h-11 bg-bakery-brown dark:bg-bakery-golden text-white dark:text-bakery-charcoal rounded-full flex items-center justify-center transition-transform group-hover:rotate-12 duration-300 shadow-md">
+            <i data-lucide="wheat" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-black tracking-wide block text-bakery-brown dark:text-bakery-golden">Iyangar's</span>
+            <span class="text-[10px] tracking-[0.25em] uppercase font-bold text-bakery-dark dark:text-bakery-cream/70 block -mt-1">Traditional Bakery</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-semibold text-sm tracking-wide text-slate-700 dark:text-orange-100/90" id="desktop-nav">
+          <a href="#home" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Home</a>
+          <a href="#categories" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Categories</a>
+          <a href="#popular" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Popular</a>
+          <a href="#menu-section" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Menu</a>
+          <a href="#gallery" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Gallery</a>
+          <a href="#about" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Our Story</a>
+          <a href="#contact" class="hover:text-bakery-brown dark:hover:text-bakery-golden transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-bakery-brown dark:after:bg-bakery-golden hover:after:w-full after:transition-all">Contact</a>
+        </nav>
+
+        <!-- Right Side Utility Controls -->
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0" id="header-utilities">
+          
+          <!-- Live Search Bar Trigger (Expanding on Desktop) -->
+          <div class="relative hidden md:block">
+            <input type="text" id="nav-search" placeholder="Search delicious bites..." class="bg-slate-100 dark:bg-bakery-cocoa/50 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-full py-2 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-bakery-brown/50 dark:focus:ring-bakery-golden/50 w-48 focus:w-64 transition-all duration-300">
+            <button id="nav-search-btn" class="absolute right-3 top-2.5 text-slate-400 hover:text-bakery-brown dark:hover:text-bakery-golden">
+              <i data-lucide="search" class="w-4.5 h-4.5"></i>
+            </button>
+          </div>
+
+          <!-- Mobile Search Trigger Button -->
+          <button id="mobile-search-toggle" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-bakery-cocoa text-slate-600 dark:text-orange-100" aria-label="Toggle Search">
+            <i data-lucide="search" class="w-5.5 h-5.5"></i>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button id="theme-toggle" class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-bakery-cocoa/70 dark:hover:bg-bakery-cocoa text-slate-600 dark:text-bakery-cream transition-colors shadow-sm" aria-label="Toggle Dark Mode">
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          </button>
+
+          <!-- Wishlist Toggle -->
+          <button id="wishlist-btn" class="relative p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-bakery-cocoa/70 dark:hover:bg-bakery-cocoa text-slate-600 dark:text-bakery-cream transition-colors shadow-sm" aria-label="View Wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-bakery-charcoal scale-0 transition-transform">0</span>
+          </button>
+
+          <!-- Shopping Cart Toggle -->
+          <button id="cart-toggle-btn" class="relative p-2.5 rounded-full bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal transition-all shadow-md hover:scale-105" aria-label="View Shopping Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-bakery-golden dark:bg-bakery-brown text-white dark:text-bakery-cream text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-bakery-charcoal scale-0 transition-transform">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-toggle" class="lg:hidden p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-bakery-cocoa text-slate-600 dark:text-orange-100" aria-label="Toggle Navigation Menu">
+            <i data-lucide="menu" class="w-6 h-6 block" id="hamburger-icon"></i>
+            <i data-lucide="x" class="w-6 h-6 hidden" id="close-icon"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Live Search Form (Expanded below header) -->
+    <div id="mobile-search-bar" class="hidden border-t border-slate-100 dark:border-bakery-borderDark p-3 bg-white dark:bg-bakery-charcoal">
+      <div class="relative">
+        <input type="text" id="mobile-search-input" placeholder="Search delicious bites..." class="w-full bg-slate-100 dark:bg-bakery-cocoa/50 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-full py-2.5 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-bakery-brown">
+        <i data-lucide="search" class="absolute right-4.5 top-3 w-4.5 h-4.5 text-slate-400"></i>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-slate-100 dark:border-bakery-borderDark bg-white dark:bg-bakery-charcoal px-4 py-6 space-y-4 shadow-xl max-h-[80vh] overflow-y-auto">
+      <a href="#home" class="mobile-nav-link block font-semibold text-lg py-2 border-b border-slate-50 dark:border-bakery-borderDark hover:text-bakery-brown dark:hover:text-bakery-golden">Home</a>
+      <a href="#categories" class="mobile-nav-link block font-semibold text-lg py-2 border-b border-slate-50 dark:border-bakery-borderDark hover:text-bakery-brown dark:hover:text-bakery-golden">Categories</a>
+      <a href="#popular" class="mobile-nav-link block font-semibold text-lg py-2 border-b border-slate-50 dark:border-bakery-borderDark hover:text-bakery-brown dark:hover:text-bakery-golden">Popular</a>
+      <a href="#menu-section" class="mobile-nav-link block font-semibold text-lg py-2 border-b border-slate-50 dark:border-bakery-borderDark hover:text-bakery-brown dark:hover:text-bakery-golden">Full Menu</a>
+      <a href="#gallery" class="mobile-nav-link block font-semibold text-lg py-2 border-b border-slate-50 dark:border-bakery-borderDark hover:text-bakery-brown dark:hover:text-bakery-golden">Gallery</a>
+      <a href="#about" class="mobile-nav-link block font-semibold text-lg py-2 border-b border-slate-50 dark:border-bakery-borderDark hover:text-bakery-brown dark:hover:text-bakery-golden">About Our Legacy</a>
+      <a href="#contact" class="mobile-nav-link block font-semibold text-lg py-2 hover:text-bakery-brown dark:hover:text-bakery-golden">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-[calc(100vh-5rem)] flex items-center overflow-hidden bg-gradient-to-br from-bakery-cream/70 via-bakery-lightCream to-white dark:from-bakery-cocoa/30 dark:via-bakery-charcoal dark:to-bakery-charcoal py-16 sm:py-24">
+    <!-- Animated Baking Floating Background Elements -->
+    <div class="absolute inset-0 pointer-events-none z-0" id="hero-floating-elements">
+      <div class="absolute top-[15%] left-[5%] animate-float duration-[8s] text-bakery-brown/15 dark:text-bakery-golden/10 opacity-60"><i data-lucide="cookie" class="w-12 h-12"></i></div>
+      <div class="absolute top-[60%] left-[8%] animate-float duration-[10s] text-bakery-golden/15 dark:text-bakery-cream/10 opacity-40"><i data-lucide="donut" class="w-16 h-16"></i></div>
+      <div class="absolute top-[20%] right-[12%] animate-float duration-[12s] text-bakery-brown/15 dark:text-bakery-golden/10 opacity-50"><i data-lucide="wheat" class="w-14 h-14"></i></div>
+      <div class="absolute top-[75%] right-[5%] animate-float duration-[9s] text-bakery-golden/15 dark:text-bakery-cream/10 opacity-65"><i data-lucide="cake" class="w-10 h-10"></i></div>
+      <div class="absolute top-[45%] left-[45%] animate-float duration-[14s] text-bakery-brown/10 dark:text-bakery-cream/5 opacity-30"><i data-lucide="coffee" class="w-8 h-8"></i></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
+      
+      <!-- Hero Left Text Content -->
+      <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bakery-brown/10 dark:bg-bakery-golden/10 text-bakery-brown dark:text-bakery-golden text-xs font-bold tracking-wider uppercase animate-fade-in">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          Legacy Bakery of South India since 1954
+        </div>
+        
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white leading-[1.125] tracking-tight">
+          Freshly Baked <span class="text-bakery-brown dark:text-bakery-golden relative inline-block">Happiness<span class="absolute bottom-1.5 left-0 w-full h-2 bg-bakery-cream/80 dark:bg-bakery-golden/10 -z-10 rounded-full"></span></span> Every Single Day
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-orange-100/75 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Savor the golden-baked aromas and secret spice recipes passed down through generations. Our traditional Mysore-style Congress Bun, signature pure veg Honey Cake, and crispy fresh Khari biscuits are baked lovingly at 4 AM every single morning.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#menu-section" class="w-full sm:w-auto px-8 py-4 bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal font-bold text-base rounded-xl transition-all shadow-lg hover:shadow-bakery-brown/25 dark:hover:shadow-bakery-golden/25 hover:-translate-y-0.5 text-center flex items-center justify-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            Order Online Now
+          </a>
+          <a href="#categories" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 dark:bg-bakery-cocoa/40 dark:hover:bg-bakery-cocoa text-bakery-brown dark:text-bakery-cream border-2 border-bakery-brown/20 dark:border-bakery-cream/10 font-bold text-base rounded-xl transition-all hover:-translate-y-0.5 text-center flex items-center justify-center gap-2">
+            Explore 12 Categories
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Fun Facts/Stats Dashboard -->
+        <div class="grid grid-cols-3 gap-4 pt-4 sm:pt-8 border-t border-slate-200/50 dark:border-bakery-borderDark max-w-lg mx-auto lg:mx-0">
+          <div>
+            <span class="block font-serif text-2xl sm:text-3xl font-extrabold text-bakery-brown dark:text-bakery-golden">100%</span>
+            <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-orange-100/50">Vegetarian Cakes</span>
+          </div>
+          <div>
+            <span class="block font-serif text-2xl sm:text-3xl font-extrabold text-bakery-brown dark:text-bakery-golden">70+</span>
+            <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-orange-100/50">Years of Legacy</span>
+          </div>
+          <div>
+            <span class="block font-serif text-2xl sm:text-3xl font-extrabold text-bakery-brown dark:text-bakery-golden">4.9★</span>
+            <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-orange-100/50">12k+ Reviews</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Interactive Slider Frame -->
+      <div class="lg:col-span-5 relative flex items-center justify-center">
+        <!-- Background decorative geometric ring -->
+        <div class="absolute w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] bg-gradient-to-tr from-bakery-brown/20 to-bakery-golden/25 rounded-full filter blur-3xl opacity-60 mix-blend-multiply dark:mix-blend-screen animate-pulse"></div>
+        <div class="absolute w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] rounded-full border-2 border-dashed border-bakery-brown/20 dark:border-bakery-golden/30 animate-[spin_60s_linear_infinite]"></div>
+        
+        <!-- Hero Featured Active Bakery Plate (Rotating showcase) -->
+        <div class="relative z-10 w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] flex items-center justify-center cursor-pointer group">
+          <div class="absolute inset-0 bg-white dark:bg-bakery-cocoa rounded-full p-2.5 shadow-2xl transition-transform group-hover:scale-105 duration-500 overflow-hidden border border-slate-100 dark:border-bakery-borderDark">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop" id="hero-showcase-img" alt="Famous Bakery Cake" class="w-full h-full object-cover rounded-full transition-transform duration-[12s] group-hover:rotate-45">
+          </div>
+          <!-- Hover Detail Badge -->
+          <div class="absolute bottom-2 -right-4 sm:-right-8 bg-white dark:bg-bakery-cocoa py-2.5 px-4 rounded-xl shadow-xl border border-slate-100 dark:border-bakery-borderDark flex items-center gap-2.5 max-w-[200px] animate-bounce">
+            <div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">
+              #1
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Signature Bite</p>
+              <h4 id="hero-showcase-title" class="font-serif text-xs font-black text-slate-800 dark:text-orange-50">Iyengar Honey Cake</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section id="categories" class="py-16 sm:py-24 bg-white dark:bg-bakery-charcoal/50 border-y border-bakery-borderLight dark:border-bakery-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block mb-2">Our Delicious Craft</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Explore 12 Featured Categories</h2>
+        <p class="text-slate-500 dark:text-orange-100/60 mt-3 text-sm sm:text-base leading-relaxed">
+          From oven-fresh standard breads to mouth-watering traditional Indian desserts, click any category card below to smoothly navigate straight to that section.
+        </p>
+      </div>
+
+      <!-- Categories Responsive Layout Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-6" id="categories-grid">
+        <!-- 12 Dynamic Categories populated via JS for clean markup -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Popular Items Carousel -->
+  <section id="popular" class="py-16 sm:py-24 bg-bakery-lightCream/30 dark:bg-bakery-charcoal overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Heading -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+        <div class="text-center sm:text-left">
+          <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block mb-2">Crowd Favorites</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Our Signature Masterpieces</h2>
+        </div>
+        <!-- Carousel Control Navigation buttons -->
+        <div class="flex items-center gap-3">
+          <button id="popular-prev" class="p-3 rounded-full bg-white dark:bg-bakery-cocoa text-slate-700 dark:text-orange-100 hover:bg-bakery-brown hover:text-white dark:hover:bg-bakery-golden dark:hover:text-bakery-charcoal shadow-md border border-slate-100 dark:border-bakery-borderDark transition-all hover:-translate-x-0.5" aria-label="Previous item">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="popular-next" class="p-3 rounded-full bg-white dark:bg-bakery-cocoa text-slate-700 dark:text-orange-100 hover:bg-bakery-brown hover:text-white dark:hover:bg-bakery-golden dark:hover:text-bakery-charcoal shadow-md border border-slate-100 dark:border-bakery-borderDark transition-all hover:translate-x-0.5" aria-label="Next item">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slider Container -->
+      <div class="relative w-full overflow-hidden" id="popular-slider-viewport">
+        <div class="flex transition-transform duration-500 ease-out gap-6" id="popular-slider-track">
+          <!-- 8 Signature items populated from JS array -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Special Offer Interactive Panel -->
+  <section id="special-offers" class="py-12 bg-bakery-brown text-white relative overflow-hidden">
+    <!-- Curved patterns inside background -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(212,160,23,0.15),transparent_60%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 py-6">
+      <div class="space-y-4 max-w-2xl text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-bakery-golden text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="percent" class="w-3.5 h-3.5"></i> Limited Time Offer
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">Weekend Tea-Time Special Platter Combo</h3>
+        <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+          Order 1 Dil Pasand, 2 classic Congress Buns, and 2 crispy Veg Puffs together. Get a flask of authentic brewing South Indian Filter Coffee absolutely FREE! 
+        </p>
+      </div>
+
+      <!-- Countdown Timer Box & Checkout Quick trigger -->
+      <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/20 flex flex-col items-center gap-6 shrink-0 w-full sm:w-[380px]">
+        <div>
+          <p class="text-center text-xs font-bold uppercase tracking-wider text-white/75 mb-3">Special Deal Ends In</p>
+          <div class="flex items-center gap-3" id="deal-countdown">
+            <div class="text-center">
+              <span id="hours-cnt" class="block text-2xl font-black bg-white text-bakery-brown rounded-lg w-12 py-1.5 shadow-md">02</span>
+              <span class="text-[9px] uppercase font-bold tracking-widest text-white/70 block mt-1">Hrs</span>
+            </div>
+            <span class="text-2xl font-black text-bakery-golden animate-pulse">:</span>
+            <div class="text-center">
+              <span id="mins-cnt" class="block text-2xl font-black bg-white text-bakery-brown rounded-lg w-12 py-1.5 shadow-md">45</span>
+              <span class="text-[9px] uppercase font-bold tracking-widest text-white/70 block mt-1">Mins</span>
+            </div>
+            <span class="text-2xl font-black text-bakery-golden animate-pulse">:</span>
+            <div class="text-center">
+              <span id="secs-cnt" class="block text-2xl font-black bg-white text-bakery-brown rounded-lg w-12 py-1.5 shadow-md">59</span>
+              <span class="text-[9px] uppercase font-bold tracking-widest text-white/70 block mt-1">Secs</span>
+            </div>
+          </div>
+        </div>
+        <button id="add-combo-btn" class="w-full bg-bakery-golden hover:bg-yellow-500 text-bakery-charcoal font-black text-sm py-3.5 px-6 rounded-xl shadow-lg hover:shadow-bakery-golden/20 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+          Add Tea-Time Platter to Cart (₹249)
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Menu Section -->
+  <section id="menu-section" class="py-16 sm:py-24 bg-white dark:bg-bakery-charcoal/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Interactive Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block mb-2">Our Full Bakehouse Menu</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Discover Slices of Heaven</h2>
+        <p class="text-slate-500 dark:text-orange-100/60 mt-3 text-sm sm:text-base leading-relaxed">
+          Filter through our comprehensive catalog of 192 freshly baked items. Find pure veg delights, custom-flavored cookies, flaky pastries, and local traditional specialties.
+        </p>
+      </div>
+
+      <!-- Controls and Filters Toolbar Panel -->
+      <div class="bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-100 dark:border-bakery-borderDark p-4 sm:p-6 rounded-2xl mb-8 space-y-4 sm:space-y-6" id="menu-filters-panel">
+        
+        <!-- Row 1: Search & Toggles -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <!-- Live Search Input -->
+          <div class="relative flex-1">
+            <input type="text" id="menu-search-input" placeholder="Search across 190+ products by name or ingredient..." class="w-full bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl py-3 pl-11 pr-4 focus:outline-none focus:ring-2 focus:ring-bakery-brown focus:border-transparent dark:text-orange-50">
+            <i data-lucide="search" class="absolute left-4 top-3.5 text-slate-400 w-5 h-5"></i>
+          </div>
+
+          <!-- Quick Filters (Veg Mode, Discount toggle) -->
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="filter-veg" class="flex-1 sm:flex-initial px-4.5 py-2.5 bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-xs font-bold rounded-xl transition-all hover:bg-slate-50 dark:hover:bg-bakery-cocoa flex items-center justify-center gap-2 text-slate-700 dark:text-orange-100">
+              <span class="w-3.5 h-3.5 border-2 border-emerald-500 flex items-center justify-center rounded-[3px]"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span></span>
+              Veg Only
+            </button>
+            <button id="filter-offers" class="flex-1 sm:flex-initial px-4.5 py-2.5 bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-xs font-bold rounded-xl transition-all hover:bg-slate-50 dark:hover:bg-bakery-cocoa flex items-center justify-center gap-2 text-slate-700 dark:text-orange-100">
+              <i data-lucide="tag" class="w-4 h-4 text-bakery-golden"></i>
+              Special Discounts
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Category Scrollable Chips -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-orange-100/50 mb-3">Browse Categories</p>
+          <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none scroll-smooth -mx-2 px-2" id="menu-category-tabs">
+            <button class="menu-cat-btn px-5 py-2.5 bg-bakery-brown text-white dark:bg-bakery-golden dark:text-bakery-charcoal font-bold text-xs rounded-full shadow-md shrink-0 transition-all cursor-pointer" data-category="all">All Items (192)</button>
+            <!-- Generated dynamically based on our 12 categories -->
+          </div>
+        </div>
+
+        <!-- Row 3: Sort Options & Results counter -->
+        <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-200/50 dark:border-bakery-borderDark text-xs font-bold">
+          <p class="text-slate-400 dark:text-orange-100/50">
+            Showing <span id="results-count" class="text-bakery-brown dark:text-bakery-golden">192</span> delicious items
+          </p>
+          <div class="flex items-center gap-2 text-slate-600 dark:text-orange-100">
+            <span class="shrink-0">Sort By:</span>
+            <select id="menu-sort" class="bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-bakery-brown">
+              <option value="popular">Popularity</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Rating: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Active Filter Reset Badge banner (Hidden by default) -->
+      <div id="filter-reset-banner" class="hidden items-center justify-between p-3.5 bg-bakery-cream/40 dark:bg-bakery-cocoa/30 border border-dashed border-bakery-brown/20 dark:border-bakery-golden/20 rounded-xl mb-6 text-sm">
+        <span class="text-slate-600 dark:text-orange-100/80">No results matched your precise criteria. Reset filters to see our standard range!</span>
+        <button id="reset-filters-btn" class="text-xs font-bold text-bakery-brown dark:text-bakery-golden hover:underline">Reset Filters</button>
+      </div>
+
+      <!-- Main Product Responsive Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="products-display-grid">
+        <!-- populated dynamically via JS for performance and sorting -->
+      </div>
+
+      <!-- Pagination / Loading Trigger -->
+      <div class="mt-12 text-center">
+        <button id="load-more-btn" class="px-8 py-3.5 bg-white hover:bg-slate-50 dark:bg-bakery-cocoa/50 dark:hover:bg-bakery-cocoa text-slate-800 dark:text-orange-100 border border-slate-200 dark:border-bakery-borderDark font-bold rounded-xl transition-all shadow-sm hover:scale-102 flex items-center gap-2 mx-auto">
+          Load More Delights
+          <i data-lucide="chevron-down" class="w-4.5 h-4.5"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-16 sm:py-24 bg-bakery-lightCream dark:bg-bakery-charcoal/50 border-y border-bakery-borderLight dark:border-bakery-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block mb-2">Aesthetic Baking</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Our Baker's Oven Journal</h2>
+        <p class="text-slate-500 dark:text-orange-100/60 mt-3 text-sm sm:text-base leading-relaxed">
+          Feast your eyes upon our daily gallery of authentic food photography. Click any photo to trigger the full-screen interactive high-resolution lightroom view.
+        </p>
+      </div>
+
+      <!-- Masonry Gallery -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="masonry-gallery-grid">
+        <!-- 8 images generated dynamically in JS with zoom effect & lightbox targets -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-16 sm:py-24 bg-white dark:bg-bakery-charcoal overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- About Left Image Stack -->
+        <div class="lg:col-span-5 space-y-4 relative">
+          <!-- Soft glowing backdrop -->
+          <div class="absolute -top-10 -left-10 w-44 h-44 bg-bakery-cream/50 rounded-full filter blur-3xl opacity-60"></div>
+          
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 dark:border-bakery-borderDark aspect-[4/3] group">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop" alt="Traditional Wood Fired Baking" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-bakery-charcoal/60 to-transparent flex items-end p-6">
+              <div>
+                <p class="text-xs font-bold text-bakery-golden uppercase tracking-wider">Traditional Wood Fired Oven</p>
+                <h4 class="font-serif text-lg font-black text-white">Classic Mysore Wood baking ovens since 1954</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl overflow-hidden shadow-md aspect-square group">
+              <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&auto=format&fit=crop" alt="Fresh Dough Cookies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-md aspect-square bg-bakery-cream dark:bg-bakery-cocoa p-6 flex flex-col justify-center items-center text-center">
+              <i data-lucide="star" class="w-8 h-8 text-bakery-golden mb-2"></i>
+              <span class="block text-2xl font-black text-bakery-brown dark:text-bakery-golden font-serif">100%</span>
+              <p class="text-[10px] font-bold text-slate-500 dark:text-orange-100/50 uppercase tracking-widest mt-1">Preservative Free</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Right Legacy Story -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8 lg:pl-6">
+          <div class="space-y-3">
+            <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block">Our Flour-Dusted History</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Baking the Iyengar Heritage into Every Crust</h2>
+          </div>
+
+          <div class="space-y-4 text-slate-600 dark:text-orange-100/75 text-sm sm:text-base leading-relaxed">
+            <p>
+              Born from the iconic aroma-filled lanes of vintage South India, Iyangar’s Bakery stands as a proud guardian of traditional artisanal baking heritage. Originally started in the mid-1950s, we made a solemn promise: to bake honest food using pure vegetarian ingredients, freshly hand-ground spices, and zero commercial chemical stabilizers.
+            </p>
+            <p>
+              Every morning at 4:00 AM, our bakers fire up the wood-fired clay ovens, kneading farm-fresh milk and whole wheat stoneground flour into our legendary Congress Buns (seasoned with black pepper, curry leaves, and roasted peanuts). We also pride ourselves on preparing our custom celebration theme cakes completely eggless, ensuring every family ceremony is full of accessible, pure vegetarian happiness.
+            </p>
+          </div>
+
+          <!-- Quick Promises checklist -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-2.5">
+              <div class="w-5.5 h-5.5 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-800 dark:text-orange-100">Pure Ghee and Fresh Milk</h4>
+                <p class="text-xs text-slate-400 mt-0.5">No lard, animal fats, or standard shortenings ever used.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="w-5.5 h-5.5 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-800 dark:text-orange-100">Oven-Fresh 4 AM Daily</h4>
+                <p class="text-xs text-slate-400 mt-0.5">What we sell is baked on the very same day, guaranteed.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Testimonial Carousel inside About section -->
+          <div class="bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-100 dark:border-bakery-borderDark rounded-2xl p-6 relative">
+            <div class="absolute top-4 right-4 text-bakery-brown/10 dark:text-bakery-golden/10"><i data-lucide="quote" class="w-12 h-12"></i></div>
+            <div id="testimonial-container">
+              <!-- Animated testimonial cards populated in JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Accordion FAQ Section -->
+  <section id="faq" class="py-16 sm:py-24 bg-bakery-lightCream dark:bg-bakery-charcoal/50 border-y border-bakery-borderLight dark:border-bakery-borderDark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <!-- Section Heading -->
+      <div class="text-center mb-12 sm:mb-16">
+        <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block mb-2">Got Questions?</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Curious Minds and Cozy Bites</h2>
+        <p class="text-slate-500 dark:text-orange-100/60 mt-3 text-sm sm:text-base leading-relaxed">
+          Find fast details about our eggless baking methodology, delivery radius, corporate catering packages, and custom themes below.
+        </p>
+      </div>
+
+      <!-- FAQ Accordion List container -->
+      <div class="space-y-4" id="faq-accordion-list">
+        <!-- 5 items toggled and styled elegantly in JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Us and Newsletter Page -->
+  <section id="contact" class="py-16 sm:py-24 bg-white dark:bg-bakery-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+        
+        <!-- Contact Left Info & Beautiful Map Placeholder -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <div class="space-y-4">
+            <span class="text-bakery-brown dark:text-bakery-golden text-xs font-black uppercase tracking-[0.2em] block">Locate Your Slice</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Come Warm Your Hands</h2>
+            <p class="text-slate-500 dark:text-orange-100/60 text-sm sm:text-base">
+              Step into the comforting scent of freshly baked yeast and caramelized honey. Drop by to pick up your customized birthday cakes or sit with a warm filter coffee.
+            </p>
+          </div>
+
+          <!-- Key Contact Details -->
+          <div class="space-y-4 text-sm font-semibold text-slate-700 dark:text-orange-100">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-bakery-brown/10 dark:bg-bakery-golden/10 flex items-center justify-center shrink-0 text-bakery-brown dark:text-bakery-golden">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-black uppercase tracking-wider text-slate-400 mb-1">Baker House Address</h4>
+                <p class="text-slate-700 dark:text-orange-100">80 Feet Road, Koramangala 4th Block, Landmark: Near Sony World Junction, Bengaluru, Karnataka 560034</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-bakery-brown/10 dark:bg-bakery-golden/10 flex items-center justify-center shrink-0 text-bakery-brown dark:text-bakery-golden">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-black uppercase tracking-wider text-slate-400 mb-1">Hotline & Catering Orders</h4>
+                <p class="text-slate-700 dark:text-orange-100">+91 98765 43210 / +91 80 4321 0987</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-bakery-brown/10 dark:bg-bakery-golden/10 flex items-center justify-center shrink-0 text-bakery-brown dark:text-bakery-golden">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-black uppercase tracking-wider text-slate-400 mb-1">Oven Working Hours</h4>
+                <p class="text-slate-700 dark:text-orange-100">Open Every Single Day: 7:00 AM – 10:30 PM (IST)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Styled Custom Google Maps SVG Placeholder -->
+          <div class="relative rounded-2xl overflow-hidden border border-slate-100 dark:border-bakery-borderDark h-64 bg-slate-100 dark:bg-bakery-cocoa/30 shadow-md group">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10 bg-slate-950/40 dark:bg-slate-950/60 backdrop-blur-[1px] text-white space-y-3">
+              <div class="w-12 h-12 rounded-full bg-bakery-golden text-bakery-charcoal flex items-center justify-center animate-bounce shadow-lg">
+                <i data-lucide="navigation" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-serif text-lg font-bold">Interactive Navigation Map</h4>
+                <p class="text-xs text-white/80">Koramangala 80ft Road, Bengaluru, Karnataka</p>
+              </div>
+              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs rounded-lg shadow transition-all hover:scale-103 flex items-center gap-1.5">
+                Open in Google Maps <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+            <!-- Artistic styled SVG background representing streets -->
+            <svg class="absolute inset-0 w-full h-full text-slate-300 dark:text-slate-800 opacity-30" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0,20 Q50,40 100,20 M10,0 L10,100 M90,0 L90,100 M0,50 L100,50 M30,0 L70,100" stroke="currentColor" stroke-width="2" fill="none"></path>
+              <circle cx="50" cy="50" r="4" fill="#D4A017" class="animate-ping"></circle>
+              <circle cx="50" cy="50" r="2.5" fill="#D4A017"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Contact Right Interactive Validation Form -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-bakery-cocoa/20 border border-slate-100 dark:border-bakery-borderDark rounded-3xl p-6 sm:p-10 flex flex-col justify-between">
+          <form id="contact-form" class="space-y-6">
+            <h3 class="font-serif text-xl sm:text-2xl font-black text-slate-900 dark:text-white pb-3 border-b border-slate-200/50 dark:border-bakery-borderDark">Send An Inquiry To Our Bakers</h3>
+            
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-black uppercase tracking-wider text-slate-400 dark:text-orange-100/50 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                <input type="text" id="contact-name" placeholder="Tejas Namde" class="w-full bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown dark:text-white">
+                <span id="error-contact-name" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs font-black uppercase tracking-wider text-slate-400 dark:text-orange-100/50 mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" id="contact-email" placeholder="tejas@example.com" class="w-full bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown dark:text-white">
+                <span id="error-contact-email" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-phone" class="block text-xs font-black uppercase tracking-wider text-slate-400 dark:text-orange-100/50 mb-1.5">Phone Number <span class="text-red-500">*</span></label>
+                <input type="tel" id="contact-phone" placeholder="+91 98765 43210" class="w-full bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown dark:text-white">
+                <span id="error-contact-phone" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+              </div>
+              <div>
+                <label for="contact-subject" class="block text-xs font-black uppercase tracking-wider text-slate-400 dark:text-orange-100/50 mb-1.5">Subject Of Inquiry</label>
+                <select id="contact-subject" class="w-full bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown dark:text-white">
+                  <option value="custom-cake">Custom Birthday/Theme Cake Reservation</option>
+                  <option value="bulk">Bulk Party / Office Catering Packages</option>
+                  <option value="feedback">Bakery Feedback & Quality Suggestion</option>
+                  <option value="general" selected>General Question / Order Status</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-black uppercase tracking-wider text-slate-400 dark:text-orange-100/50 mb-1.5">Inquiry Details <span class="text-red-500">*</span></label>
+              <textarea id="contact-message" rows="4" placeholder="Hello Bakers, I would like to order a 2 Kg Eggless Pineapple Photo Cake for this Saturday afternoon..." class="w-full bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown dark:text-white resize-none"></textarea>
+              <span id="error-contact-message" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+            </div>
+
+            <button type="submit" id="contact-submit" class="w-full py-4 bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal font-bold text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 hover:-translate-y-0.5">
+              <i data-lucide="send" class="w-4.5 h-4.5 animate-pulse"></i>
+              Send Message to Baker House
+            </button>
+          </form>
+
+          <!-- Newsletter Signup Area -->
+          <div class="mt-8 pt-8 border-t border-slate-200/50 dark:border-bakery-borderDark space-y-4">
+            <div>
+              <h4 class="font-serif font-black text-slate-900 dark:text-white text-base">Subscribe to the Baker's Newsletter</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Get early alerts about warm oven batches, new cake flavors, and secret discount coupons.</p>
+            </div>
+            <div class="flex gap-2.5">
+              <input type="email" id="newsletter-email" placeholder="tejas@gmail.com" class="bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-bakery-brown dark:text-white flex-1">
+              <button id="newsletter-btn" class="bg-bakery-golden hover:bg-yellow-500 text-bakery-charcoal font-bold text-xs rounded-xl px-6 py-2.5 transition-all">Subscribe</button>
+            </div>
+            <span id="newsletter-msg" class="text-[11px] font-bold text-emerald-500 block h-2"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Footer -->
+  <footer class="bg-bakery-charcoal text-white pt-16 pb-8 border-t border-bakery-borderDark relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-bakery-borderDark">
+      
+      <!-- Column 1: Brand details -->
+      <div class="md:col-span-5 space-y-5">
+        <div class="flex items-center gap-2.5" id="footer-brand">
+          <div class="w-10 h-10 bg-bakery-golden text-bakery-charcoal rounded-full flex items-center justify-center shadow-md">
+            <i data-lucide="wheat" class="w-5.5 h-5.5"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl font-black text-bakery-golden tracking-wide block">Iyangar's Bakery</span>
+            <span class="text-[9px] tracking-[0.25em] uppercase font-bold text-white/50 block -mt-1">Traditional Taste</span>
+          </div>
+        </div>
+        <p class="text-sm text-white/60 leading-relaxed max-w-sm">
+          Fusing seventy years of heritage recipes with premium farm ingredients to bake premium, pure vegetarian cakes, soft breads, and local treats fresh every single morning.
+        </p>
+        
+        <!-- Social Networks -->
+        <div class="flex items-center gap-3" id="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 hover:bg-bakery-golden text-white hover:text-bakery-charcoal flex items-center justify-center transition-all shadow hover:-translate-y-0.5" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4.5 h-4.5"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 hover:bg-bakery-golden text-white hover:text-bakery-charcoal flex items-center justify-center transition-all shadow hover:-translate-y-0.5" aria-label="Facebook">
+            <i data-lucide="facebook" class="w-4.5 h-4.5"></i>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 hover:bg-bakery-golden text-white hover:text-bakery-charcoal flex items-center justify-center transition-all shadow hover:-translate-y-0.5" aria-label="YouTube">
+            <i data-lucide="youtube" class="w-4.5 h-4.5"></i>
+          </a>
+          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 hover:bg-bakery-golden text-white hover:text-bakery-charcoal flex items-center justify-center transition-all shadow hover:-translate-y-0.5" aria-label="WhatsApp">
+            <i data-lucide="phone" class="w-4.5 h-4.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links Navigation -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-serif font-black text-bakery-golden text-sm tracking-widest uppercase">Quick Baker Links</h4>
+        <nav class="flex flex-col gap-2.5 text-sm text-white/70" id="footer-nav">
+          <a href="#home" class="hover:text-bakery-golden transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4 text-white/30"></i> Home Welcome</a>
+          <a href="#categories" class="hover:text-bakery-golden transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4 text-white/30"></i> Bakehouse Categories</a>
+          <a href="#popular" class="hover:text-bakery-golden transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4 text-white/30"></i> Customer Favorites</a>
+          <a href="#menu-section" class="hover:text-bakery-golden transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4 text-white/30"></i> Complete Bakery Menu</a>
+          <a href="#about" class="hover:text-bakery-golden transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4 text-white/30"></i> History of Iyengar</a>
+        </nav>
+      </div>
+
+      <!-- Column 3: Baking categories list -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="font-serif font-black text-bakery-golden text-sm tracking-widest uppercase">Our Baking Specialties</h4>
+        <div class="grid grid-cols-2 gap-2 text-xs text-white/50 font-bold" id="footer-specialties">
+          <span>🍰 Custom Theme Cakes</span>
+          <span>🍞 High-Fiber Breads</span>
+          <span>🌰 Pepper Congress Bun</span>
+          <span>🥐 Melt-in-mouth Pastries</span>
+          <span>🍪 Crispy Butter Cookies</span>
+          <span>🫓 Salted Wheat Khari</span>
+          <span>🇮🇳 Pure Ghee Sweets</span>
+          <span>☕ Filter Brew Coffee</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom copyrights area -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-white/40">
+      <p>&copy; 2026 Iyangar's Bakery House. All Rights Reserved. Crafted with love.</p>
+      <div class="flex gap-4" id="footer-policies">
+        <a href="#home" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="#home" class="hover:text-white transition-colors">Terms of Baking Service</a>
+        <span>&bull;</span>
+        <a href="#home" class="hover:text-white transition-colors">Delivery Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer: Shopping Cart Drawer slideover from right -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none transition-all duration-500 overflow-hidden" aria-hidden="true">
+    <!-- Backdrop overlay -->
+    <div id="cart-drawer-backdrop" class="absolute inset-0 bg-slate-900/40 dark:bg-slate-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-500 pointer-events-auto"></div>
+    
+    <!-- Drawer Panel body -->
+    <div id="cart-drawer-panel" class="absolute right-0 top-0 bottom-0 w-full sm:max-w-md bg-white dark:bg-bakery-charcoal shadow-2xl border-l border-slate-100 dark:border-bakery-borderDark pointer-events-auto translate-x-full transition-transform duration-500 flex flex-col justify-between">
+      
+      <!-- Header -->
+      <div class="p-5 border-b border-slate-100 dark:border-bakery-borderDark flex items-center justify-between bg-slate-50 dark:bg-bakery-cocoa/30">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5.5 h-5.5 text-bakery-brown dark:text-bakery-golden animate-bounce"></i>
+          <h3 class="font-serif text-lg font-black text-slate-800 dark:text-orange-50">Your Cart Basket</h3>
+        </div>
+        <button id="cart-drawer-close" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-bakery-cocoa text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close Shopping Cart">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Items Scroll List -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4" id="cart-items-list">
+        <!-- populated dynamically in JS. If empty, displays pretty empty states -->
+      </div>
+
+      <!-- Price summary block & checkout trigger -->
+      <div class="p-5 border-t border-slate-100 dark:border-bakery-borderDark bg-slate-50 dark:bg-bakery-cocoa/30 space-y-4">
+        <!-- Coupon input field -->
+        <div class="flex gap-2">
+          <input type="text" id="cart-coupon-input" placeholder="Enter coupon (e.g. WELCOME)" class="bg-white dark:bg-bakery-charcoal border border-slate-200 dark:border-bakery-borderDark text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-bakery-brown dark:text-white flex-1 uppercase">
+          <button id="cart-coupon-apply" class="bg-bakery-brown text-white dark:bg-bakery-golden dark:text-bakery-charcoal font-bold text-xs rounded-lg px-4 py-2 transition-all">Apply</button>
+        </div>
+        <span id="coupon-alert-msg" class="text-[10px] font-bold block h-3 -mt-1"></span>
+
+        <!-- Math breakdown -->
+        <div class="text-xs font-bold space-y-2 text-slate-500 dark:text-orange-100/60">
+          <div class="flex justify-between"><span>Items Subtotal:</span><span id="cart-subtotal" class="text-slate-800 dark:text-orange-50">₹0.00</span></div>
+          <div class="flex justify-between"><span>GST & Baking Cess (5%):</span><span id="cart-tax" class="text-slate-800 dark:text-orange-50">₹0.00</span></div>
+          <div class="flex justify-between"><span>Safe Handling Delivery:</span><span id="cart-delivery" class="text-slate-800 dark:text-orange-50">₹0.00</span></div>
+          <div class="flex justify-between text-rose-500 hidden" id="cart-discount-row"><span>Promo Discount Applied:</span><span id="cart-discount">-₹0.00</span></div>
+          <div class="flex justify-between text-sm sm:text-base text-slate-900 dark:text-white pt-2 border-t border-slate-200/50 dark:border-bakery-borderDark font-black">
+            <span>Grand Total:</span>
+            <span id="cart-grandtotal" class="text-bakery-brown dark:text-bakery-golden">₹0.00</span>
+          </div>
+        </div>
+
+        <button id="cart-checkout-btn" class="w-full bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal font-black py-4 rounded-xl shadow-lg transition-all text-center flex items-center justify-center gap-2">
+          Proceed to Order Checkout
+          <i data-lucide="credit-card" class="w-4.5 h-4.5"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Drawer: Wishlist Drawer slideover from left -->
+  <div id="wishlist-drawer" class="fixed inset-0 z-50 pointer-events-none transition-all duration-500 overflow-hidden" aria-hidden="true">
+    <div id="wishlist-drawer-backdrop" class="absolute inset-0 bg-slate-900/40 dark:bg-slate-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-500 pointer-events-auto"></div>
+    <div id="wishlist-drawer-panel" class="absolute right-0 top-0 bottom-0 w-full sm:max-w-md bg-white dark:bg-bakery-charcoal shadow-2xl border-l border-slate-100 dark:border-bakery-borderDark pointer-events-auto translate-x-full transition-transform duration-500 flex flex-col justify-between">
+      
+      <!-- Header -->
+      <div class="p-5 border-b border-slate-100 dark:border-bakery-borderDark flex items-center justify-between bg-slate-50 dark:bg-bakery-cocoa/30">
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart" class="w-5.5 h-5.5 text-red-500 animate-pulse"></i>
+          <h3 class="font-serif text-lg font-black text-slate-800 dark:text-orange-50">Your Saved Favorites</h3>
+        </div>
+        <button id="wishlist-drawer-close" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-bakery-cocoa text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close Wishlist">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Items List -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4" id="wishlist-items-list">
+        <!-- generated dynamically in JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Custom Lightroom Photo Lightbox -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden pointer-events-auto bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+    <button id="lightbox-close" class="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center gap-4">
+      <img src="" id="lightbox-img" alt="Enlarged bakery photo" class="w-full h-full max-h-[75vh] object-contain rounded-xl shadow-2xl select-none">
+      <h3 id="lightbox-title" class="font-serif text-lg font-bold text-white tracking-wide">Gallery Photo Title</h3>
+    </div>
+  </div>
+
+  <!-- Modal Screen: Modern Checkout Form Page Overlay -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden pointer-events-auto bg-slate-900/50 dark:bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-bakery-charcoal rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-100 dark:border-bakery-borderDark flex flex-col" id="checkout-form-container">
+      
+      <!-- Checkout Header -->
+      <div class="p-6 border-b border-slate-100 dark:border-bakery-borderDark flex items-center justify-between sticky top-0 bg-white dark:bg-bakery-charcoal z-20">
+        <div>
+          <h3 class="font-serif text-2xl font-black text-slate-800 dark:text-orange-50">Baker House Checkout Flow</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Please provide shipping address, timing coordinates, and payment options.</p>
+        </div>
+        <button id="checkout-close" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-bakery-cocoa text-slate-400 hover:text-slate-700 dark:hover:text-white">
+          <i data-lucide="x" class="w-5.5 h-5.5"></i>
+        </button>
+      </div>
+
+      <!-- Split content grid -->
+      <div class="grid lg:grid-cols-12 gap-0 flex-1">
+        
+        <!-- Left: Form steps (7 columns) -->
+        <form id="checkout-main-form" class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+          <!-- Step 1: Customer Info -->
+          <div class="space-y-4">
+            <h4 class="font-serif text-base font-black text-bakery-brown dark:text-bakery-golden flex items-center gap-2 border-b border-slate-100 dark:border-bakery-borderDark pb-2">
+              <span class="w-5 h-5 bg-bakery-brown/10 dark:bg-bakery-golden/10 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+              Customer Contact Coordinates
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bill-name" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Your Full Name <span class="text-red-500">*</span></label>
+                <input type="text" id="bill-name" placeholder="Tejas Namde" class="w-full bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown text-slate-800 dark:text-white">
+                <span id="error-bill-name" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+              </div>
+              <div>
+                <label for="bill-phone" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">WhatsApp Phone <span class="text-red-500">*</span></label>
+                <input type="tel" id="bill-phone" placeholder="9876543210" class="w-full bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown text-slate-800 dark:text-white">
+                <span id="error-bill-phone" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Shipping Coordinate Address -->
+          <div class="space-y-4">
+            <h4 class="font-serif text-base font-black text-bakery-brown dark:text-bakery-golden flex items-center gap-2 border-b border-slate-100 dark:border-bakery-borderDark pb-2">
+              <span class="w-5 h-5 bg-bakery-brown/10 dark:bg-bakery-golden/10 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+              Home Delivery Shipping Address
+            </h4>
+            <div>
+              <label for="bill-address" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Full Delivery Address <span class="text-red-500">*</span></label>
+              <input type="text" id="bill-address" placeholder="Flat 405, Block C, Silver Oak Apartments" class="w-full bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown text-slate-800 dark:text-white">
+              <span id="error-bill-address" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bill-landmark" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Nearby Landmark <span class="text-red-500">*</span></label>
+                <input type="text" id="bill-landmark" placeholder="Near Sony World Junction" class="w-full bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown text-slate-800 dark:text-white">
+                <span id="error-bill-landmark" class="text-[10px] font-bold text-red-500 mt-1 block h-3"></span>
+              </div>
+              <div>
+                <label for="bill-time" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Select Delivery Time Slot <span class="text-red-500">*</span></label>
+                <select id="bill-time" class="w-full bg-slate-50 dark:bg-bakery-cocoa/30 border border-slate-200 dark:border-bakery-borderDark text-sm rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-bakery-brown text-slate-800 dark:text-white">
+                  <option value="morning">Morning Slot (8:00 AM - 11:30 AM)</option>
+                  <option value="afternoon">Noon/Tea Slot (3:00 PM - 5:30 PM)</option>
+                  <option value="evening" selected>Night/Dinner Slot (7:00 PM - 9:30 PM)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Payment Options selection -->
+          <div class="space-y-4">
+            <h4 class="font-serif text-base font-black text-bakery-brown dark:text-bakery-golden flex items-center gap-2 border-b border-slate-100 dark:border-bakery-borderDark pb-2">
+              <span class="w-5 h-5 bg-bakery-brown/10 dark:bg-bakery-golden/10 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+              Secure Payment Method
+            </h4>
+            <div class="grid sm:grid-cols-3 gap-3" id="payment-gateways-grid">
+              <!-- UPI Option -->
+              <label class="border-2 border-bakery-brown bg-bakery-brown/5 dark:border-bakery-golden dark:bg-bakery-golden/5 rounded-2xl p-4 flex flex-col items-center gap-2 cursor-pointer transition-all select-none text-center">
+                <input type="radio" name="payment-method" value="upi" checked class="hidden">
+                <i data-lucide="smartphone" class="w-6 h-6 text-bakery-brown dark:text-bakery-golden"></i>
+                <span class="text-xs font-black">UPI (PhonePe/GPay)</span>
+              </label>
+              <!-- Cards Option -->
+              <label class="border border-slate-200 dark:border-bakery-borderDark rounded-2xl p-4 flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-bakery-cocoa/30 transition-all select-none text-center">
+                <input type="radio" name="payment-method" value="card" class="hidden">
+                <i data-lucide="credit-card" class="w-6 h-6 text-slate-500"></i>
+                <span class="text-xs font-black">Credit / Debit Card</span>
+              </label>
+              <!-- COD Option -->
+              <label class="border border-slate-200 dark:border-bakery-borderDark rounded-2xl p-4 flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-bakery-cocoa/30 transition-all select-none text-center">
+                <input type="radio" name="payment-method" value="cod" class="hidden">
+                <i data-lucide="banknote" class="w-6 h-6 text-slate-500"></i>
+                <span class="text-xs font-black">Cash On Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Form Checkout buttons -->
+          <button type="submit" id="checkout-submit-btn" class="w-full bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal font-black py-4.5 rounded-xl shadow-lg hover:shadow-bakery-brown/25 hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2.5">
+            <i data-lucide="shield-check" class="w-5.5 h-5.5 animate-pulse"></i>
+            Place Secure Order
+          </button>
+        </form>
+
+        <!-- Right: Order summary basket review (5 columns) -->
+        <div class="lg:col-span-5 bg-slate-50 dark:bg-bakery-cocoa/20 p-6 sm:p-8 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-bakery-borderDark flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h4 class="font-serif text-base font-black text-slate-800 dark:text-orange-50 border-b border-slate-200/50 dark:border-bakery-borderDark pb-2">Order Basket Summary</h4>
+            <div class="space-y-3.5 max-h-[250px] overflow-y-auto pr-2" id="checkout-summary-list">
+              <!-- rendered dynamically from cart items -->
+            </div>
+          </div>
+
+          <!-- Price Math summary matching cart drawer -->
+          <div class="space-y-2 text-xs font-bold border-t border-slate-200/50 dark:border-bakery-borderDark pt-4 text-slate-500 dark:text-orange-100/60">
+            <div class="flex justify-between"><span>Subtotal:</span><span id="checkout-subtotal" class="text-slate-800 dark:text-orange-50">₹0.00</span></div>
+            <div class="flex justify-between"><span>GST & Banking Cess (5%):</span><span id="checkout-tax" class="text-slate-800 dark:text-orange-50">₹0.00</span></div>
+            <div class="flex justify-between"><span>Safe Packing & Delivery:</span><span id="checkout-delivery" class="text-slate-800 dark:text-orange-50">₹0.00</span></div>
+            <div class="flex justify-between text-rose-500 hidden" id="checkout-discount-row"><span>Discount Applied:</span><span id="checkout-discount">-₹0.00</span></div>
+            <div class="flex justify-between text-base pt-2.5 border-t border-slate-200 dark:border-bakery-borderDark text-slate-900 dark:text-white font-black">
+              <span>Grand Total:</span>
+              <span id="checkout-grandtotal" class="text-bakery-brown dark:text-bakery-golden">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Success Popup Modal overlay (Triggered after perfect order validation) -->
+  <div id="success-modal" class="fixed inset-0 z-[100] hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-bakery-charcoal rounded-3xl p-8 sm:p-10 w-full max-w-md text-center shadow-2xl border border-slate-100 dark:border-bakery-borderDark space-y-6 transform scale-95 transition-all">
+      <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-lg">
+        <i data-lucide="check-circle" class="w-10 h-10 animate-bounce"></i>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl font-black text-slate-900 dark:text-white">Order Baked Successfully!</h3>
+        <p class="text-sm text-slate-500 dark:text-orange-100/60 mt-2">Your oven fresh delights have been queued. Our delivery executive will call you shortly.</p>
+      </div>
+
+      <!-- Generated Receipt Frame -->
+      <div class="bg-slate-50 dark:bg-bakery-cocoa/40 border border-slate-150 dark:border-bakery-borderDark p-4 rounded-2xl text-left text-xs font-bold text-slate-500 dark:text-orange-100/60 space-y-2">
+        <div class="flex justify-between text-slate-800 dark:text-orange-50 font-black border-b border-slate-200/50 dark:border-bakery-borderDark pb-1.5 mb-1.5">
+          <span>Oven Receipt ID:</span>
+          <span id="receipt-id">#OVEN-28381</span>
+        </div>
+        <div class="flex justify-between"><span>Delivery To:</span><span id="receipt-name" class="text-slate-800 dark:text-orange-50">Tejas Namde</span></div>
+        <div class="flex justify-between"><span>Contact Phone:</span><span id="receipt-phone" class="text-slate-800 dark:text-orange-50">9876543210</span></div>
+        <div class="flex justify-between"><span>Grand Paid:</span><span id="receipt-total" class="text-bakery-brown dark:text-bakery-golden font-black">₹320.00</span></div>
+        <div class="flex justify-between"><span>Payment Mode:</span><span id="receipt-mode" class="text-emerald-500 uppercase">UPI (APPROVED)</span></div>
+      </div>
+
+      <button id="success-done-btn" class="w-full bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal font-black py-3.5 rounded-xl transition-all shadow hover:-translate-y-0.5">
+        Continue Toasting Bites
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 z-30 p-3.5 bg-bakery-brown hover:bg-bakery-dark dark:bg-bakery-golden dark:hover:bg-amber-500 text-white dark:text-bakery-charcoal rounded-full shadow-xl transition-all translate-y-20 opacity-0 pointer-events-none hover:scale-110" aria-label="Scroll Back to Top">
+    <i data-lucide="chevron-up" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Container for dynamic Toast Notifications -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none">
+    <!-- Populated in JS on specific events -->
+  </div>
+
+  <!-- Lucide Icons Library Bundle -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Core Script File -->
+  <script src="script.js"></script>
+</body>
+</html>
